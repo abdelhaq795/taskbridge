@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdelhaq795.github.io/taskbridge/sitemap.xml

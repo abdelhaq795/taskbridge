@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Browse remote job opportunities and apply directly.">
+<meta name="description" content="Explore remote work opportunities from Morocco and around the world. Check each role’s location and eligibility requirements before applying.">
+<meta name="theme-color" content="#080e1d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="TaskBridge">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TaskBridge">
+<meta property="og:title" content="TaskBridge — Discover remote work opportunities">
+<meta property="og:description" content="Explore selected remote opportunities, compare requirements and apply directly through the hiring platform.">
+<meta property="og:url" content="https://abdelhaq795.github.io/taskbridge/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://abdelhaq795.github.io/taskbridge/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230d1830'/%3E%3Cpath d='M12 42h40M17 42V30c0-8 6-14 15-14s15 6 15 14v12M24 42V31c0-4 3-8 8-8s8 4 8 8v11' fill='none' stroke='%2369e5c3' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>TaskBridge — Remote opportunities</title>
 <style>
 :root{--bg:#080e1d;--panel:#111b30;--muted:#9eacc5;--text:#f4f7ff;--blue:#83a3ff;--mint:#69e5c3;--line:#263550}
@@ -8,7 +19,7 @@
 .wrap{width:min(1120px,calc(100% - 36px));margin:auto}a{color:inherit;text-decoration:none}
 header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
 .logo{font-size:21px;font-weight:850;letter-spacing:-.8px}.logo span{color:var(--mint)}
-.nav{color:var(--muted);font-size:13px}
+.nav{color:var(--muted);font-size:13px}.headright{display:flex;align-items:center;gap:18px}.theme-toggle{background:#111b30;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 10px;font:inherit;font-size:12px;cursor:pointer}.lang{background:#111b30;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 10px;font:inherit;font-size:12px}.notice{margin:0 0 28px;padding:14px 16px;border:1px solid #69e5c344;background:#69e5c30d;border-radius:12px;color:#d5e8e4;font-size:13px}.notice strong{color:var(--mint)}.job .eligibility{font-size:11px;color:#c2cde0;margin:-7px 0 15px}.job .eligibility b{color:var(--mint)}[dir="rtl"] body{text-align:right}[dir="rtl"] .sectionhead,[dir="rtl"] footer,[dir="rtl"] header{flex-direction:row-reverse}[dir="rtl"] .jobtop{flex-direction:row-reverse}[dir="rtl"] .apply{flex-direction:row-reverse}
 .hero{padding:72px 0 36px;max-width:780px}.eyebrow{color:var(--mint);font-size:11px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
 h1{font-size:clamp(39px,6vw,64px);line-height:1.04;letter-spacing:-2.5px;margin:14px 0}
 .lead{font-size:17px;color:var(--muted);max-width:650px;margin:0}
@@ -27,14 +38,34 @@ h2{font-size:26px;letter-spacing:-.8px;margin:0}.sub{color:var(--muted);font-siz
 .empty{display:none;color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:14px}
 .disclosure{margin:30px 0 54px;padding:15px 17px;background:#d8a84c12;border:1px solid #d8a84c44;border-radius:12px;color:#dfd0ad;font-size:12px}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:55px}.nav{display:none}}
+body.light{--bg:#f4f7fc;--panel:#ffffff;--muted:#526078;--text:#172238;--blue:#315bd6;--mint:#087f68;--line:#d9e1ee;background:radial-gradient(ellipse at 80% -10%,#dce8ff 0,transparent 42%),var(--bg)}body.light .search,body.light .lang,body.light .theme-toggle{background:#fff;color:var(--text)}body.light .job{background:linear-gradient(145deg,#fff,#f8faff)}body.light .skill{color:#43516b;border-color:#d5deec}body.light .notice{color:#34554e;background:#eaf8f3;border-color:#b8e5d7}body.light .disclosure{color:#725a2b;background:#fff8e8;border-color:#ead8a8}body.light .apply{color:#fff}
+
+/* TaskBridge growth and usability layer */
+:root{scroll-behavior:smooth;scroll-padding-top:24px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px}.brandmark{width:38px;height:38px;flex:none}.logo{display:flex;align-items:center;gap:9px}
+.navlinks{display:flex;align-items:center;gap:17px}.navlinks a{color:var(--muted);font-size:12px;font-weight:650}.navlinks a:hover{color:var(--mint)}
+.hero{max-width:850px;padding-top:76px}.hero h1{max-width:760px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.primary-cta,.secondary-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border-radius:11px;font-weight:800;font-size:13px}.primary-cta{background:var(--mint);color:#071b1a}.secondary-cta{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 30px}.stat{padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.stat strong{display:block;font-size:23px;line-height:1.2}.stat span{color:var(--muted);font-size:11px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;width:100%}.filter-select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px 13px;font:inherit;font-size:12px;min-width:150px}.toolbar{margin-top:20px}.toolbar .search{min-width:250px}
+.job[hidden]{display:none!important}.job{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}.job:hover{transform:translateY(-3px);border-color:#69e5c388;box-shadow:0 15px 38px #00000020}.job-actions{display:flex;gap:8px;margin-top:auto}.job-actions .apply{flex:1}.share-job{border:1px solid var(--line);border-radius:10px;padding:0 13px;background:var(--panel);color:var(--text);font:inherit;font-size:12px;font-weight:750;cursor:pointer}.share-job:hover{border-color:var(--mint)}.favorite-job{border:1px solid var(--line);border-radius:10px;padding:0 11px;background:var(--panel);color:var(--text);font-size:17px;cursor:pointer}.favorite-job[aria-pressed="true"]{color:var(--mint);border-color:var(--mint)}.filter-select[aria-pressed="true"]{border-color:var(--mint);color:var(--mint)}
+.content-section{padding:46px 0 8px}.content-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:17px}.info-card{border:1px solid var(--line);background:var(--panel);border-radius:15px;padding:19px}.info-card .number{color:var(--mint);font-size:12px;font-weight:900}.info-card h3{margin:7px 0;font-size:16px}.info-card p{margin:0;color:var(--muted);font-size:13px}
+.faq-list{display:grid;gap:9px;margin-top:17px}.faq-list details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.faq-list summary{cursor:pointer;font-weight:750;font-size:13px}.faq-list details p{color:var(--muted);font-size:13px;margin:10px 0 0}.contact-panel{margin:35px 0 25px;padding:24px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(120deg,#69e5c312,#83a3ff12);display:flex;justify-content:space-between;align-items:center;gap:18px}.contact-panel h2{font-size:21px}.contact-panel p{margin:5px 0 0;color:var(--muted);font-size:13px}.contact-panel a{white-space:nowrap;background:var(--mint);color:#071b1a;padding:11px 15px;border-radius:10px;font-size:12px;font-weight:850}
+body.light header{background:color-mix(in srgb,var(--bg) 90%,transparent)}body.light .stat,body.light .info-card,body.light .filter-select,body.light .share-job{background:#fff}body.light .job:hover{box-shadow:0 15px 38px #253a5b14}
+@media(max-width:760px){.navlinks{display:none}.hero{padding-top:48px}.content-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.contact-panel{align-items:flex-start;flex-direction:column}.contact-panel a{white-space:normal}.filters{display:grid;grid-template-columns:1fr 1fr}.filter-select{min-width:0;width:100%}}
+@media(max-width:430px){.filters{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:55px}.nav{display:none}.headright{gap:7px}.theme-toggle,.lang{padding:7px 8px;font-size:11px}}
 </style></head><body>
-<header class="wrap"><a class="logo" href="#">Task<span>Bridge</span></a><a class="nav" href="#jobs">Browse opportunities ↘</a></header>
+<header class="wrap"><a class="logo" href="#top" aria-label="TaskBridge home"><svg class="brandmark" viewBox="0 0 48 48" role="img" aria-label="TaskBridge mark"><rect x="1" y="1" width="46" height="46" rx="14" fill="#14233e"/><path d="M8 33h32M12 33V23a12 12 0 0 1 24 0v10M18 33V23a6 6 0 0 1 12 0v10" fill="none" stroke="#69e5c3" stroke-width="3" stroke-linecap="round"/><path d="M20 14h8" stroke="#83a3ff" stroke-width="3" stroke-linecap="round"/></svg>Task<span>Bridge</span></a><nav class="navlinks" aria-label="Main navigation"><a href="#jobs" data-i18n="navJobs">Opportunities</a><a href="#how" data-i18n="navHow">How it works</a><a href="#about" data-i18n="navAbout">About</a><a href="#faq" data-i18n="navFaq">FAQ</a></nav><div class="headright"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme">☀️ / 🌙</button><select class="lang" id="language" aria-label="Choose language"><option value="en">English</option><option value="zh">中文</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="pt">Português</option><option value="bn">বাংলা</option><option value="ru">Русский</option><option value="ur">اردو</option></select></div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">Remote work opportunities</div><h1>Find work that moves you forward.</h1>
-<p class="lead">Explore selected opportunities, review the requirements and apply directly through the hiring platform.</p></section>
-<div class="toolbar"><input id="search" class="search" type="search" placeholder="Search jobs, skills or categories…" aria-label="Search jobs"><span class="count" id="count">35 opportunities</span></div>
-<section id="jobs"><div class="sectionhead"><div><h2>Open opportunities</h2><p class="sub">Review each role carefully before applying.</p></div></div>
+<section class="hero" id="top"><div class="eyebrow" data-i18n="eyebrow">Remote work opportunities</div><h1 data-i18n="headline">Find work that moves you forward.</h1>
+<p class="lead" data-i18n="lead">Explore selected opportunities, review the requirements and apply directly through the hiring platform.</p><div class="hero-actions"><a class="primary-cta" href="#jobs"><span data-i18n="explore">Explore opportunities</span><span>↘</span></a><a class="secondary-cta" href="#how" data-i18n="howItWorks">How it works</a></div></section>
+<div class="stats" aria-label="Directory overview"><div class="stat"><strong id="totalJobs">35</strong><span>Listed opportunities</span></div><div class="stat"><strong>10</strong><span>Interface languages</span></div><div class="stat"><strong>Global</strong><span>Explore from anywhere</span></div></div>
+<div class="notice"><strong data-i18n="eligibilityTitle">Before you apply:</strong> <span data-i18n="eligibilityText">Opportunities may have country, experience or language restrictions. Applicants in Morocco and elsewhere should confirm eligibility, work location and payment terms on the hiring platform.</span></div>
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="Search jobs, skills or categories…" aria-label="Search jobs" data-i18n-placeholder="search"><div class="filters"><select id="categoryFilter" class="filter-select" aria-label="Filter by category"><option value="all" data-i18n="allCategories">All categories</option></select><select id="payFilter" class="filter-select" aria-label="Filter by pay range"><option value="all" data-i18n="anyPay">Any listed pay</option><option value="hourly" data-i18n="hourly">Hourly pay</option><option value="yearly" data-i18n="yearly">Annual pay</option></select><button id="favoritesOnly" class="filter-select" type="button" aria-pressed="false">☆ Saved jobs</button><select id="sortJobs" class="filter-select" aria-label="Sort opportunities"><option value="featured" data-i18n="recommended">Recommended order</option><option value="pay-high" data-i18n="highest">Highest listed pay</option><option value="pay-low" data-i18n="lowest">Lowest listed pay</option><option value="az" data-i18n="titleSort">Title A–Z</option></select></div><span class="count" id="count" aria-live="polite">35 opportunities</span></div>
+<section id="jobs"><div class="sectionhead"><div><h2 data-i18n="openJobs">Open opportunities</h2><p class="sub" data-i18n="review">Review each role carefully before applying.</p></div></div>
 <div class="grid" id="grid">
     <article class="job" data-search="corporate finance &amp; financial modeling expert expert / finance cpa ai agents">
       <div class="jobtop"><span class="category">Expert / Finance</span></div>
@@ -42,7 +73,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>1 opening</span></div>
       <div class="pay">$60–$120/hour</div>
       <div class="skills"><span class="skill">CPA</span><span class="skill">AI agents</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/644f3f12-c2a2-4fb9-8652-57263a807c5e?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/644f3f12-c2a2-4fb9-8652-57263a807c5e?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="smartphone video recorder video / recording household task attention to detail video recording">
       <div class="jobtop"><span class="category">Video / Recording</span></div>
@@ -50,7 +82,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>4,000 openings</span></div>
       <div class="pay">$14–$15/hour</div>
       <div class="skills"><span class="skill">Household task</span><span class="skill">Attention to detail</span><span class="skill">Video recording</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/8944ed79-063d-43e2-a244-bd3185fbfb43?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/8944ed79-063d-43e2-a244-bd3185fbfb43?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="executive presentation strategy expert (business &amp; technical) expert / business microsoft powerpoint slide reconstruction presentation design">
       <div class="jobtop"><span class="category">Expert / Business</span></div>
@@ -58,7 +91,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>15 openings</span></div>
       <div class="pay">$110–$300/hour</div>
       <div class="skills"><span class="skill">Microsoft PowerPoint</span><span class="skill">Slide reconstruction</span><span class="skill">Presentation design</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/90902472-c9d4-4726-bb0b-a82135b1e5ba?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/90902472-c9d4-4726-bb0b-a82135b1e5ba?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="mechanical design engineer — aerospace cnc parts engineering mechanical design design engineering aerospace">
       <div class="jobtop"><span class="category">Engineering</span></div>
@@ -66,7 +100,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>10 openings</span></div>
       <div class="pay">$90–$155/hour</div>
       <div class="skills"><span class="skill">Mechanical design</span><span class="skill">Design engineering</span><span class="skill">Aerospace</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="medical writer (pharmaceutical) medical / writing regulatory medical writing clinical study report authoring ich e3 guidelines">
       <div class="jobtop"><span class="category">Medical / Writing</span></div>
@@ -74,7 +109,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>30 openings</span></div>
       <div class="pay">$30–$60/hour</div>
       <div class="skills"><span class="skill">Regulatory medical writing</span><span class="skill">Clinical study report authoring</span><span class="skill">ICH E3 guidelines</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/9b51cdb7-c74a-4d95-90f5-c299a2ac080b?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/9b51cdb7-c74a-4d95-90f5-c299a2ac080b?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="data-video generalist (us-based) video / us-based video capturing imu attention to detail">
       <div class="jobtop"><span class="category">Video / US-based</span><span class="hot">High demand</span></div>
@@ -82,7 +118,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>50 openings</span></div>
       <div class="pay">$13–$15/hour</div>
       <div class="skills"><span class="skill">Video capturing</span><span class="skill">IMU</span><span class="skill">Attention to detail</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/204600bf-1abe-4ab0-a474-cd2264999149?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/204600bf-1abe-4ab0-a474-cd2264999149?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="at-home video recorder video / recording smartphone video recording attention to detail">
       <div class="jobtop"><span class="category">Video / Recording</span><span class="hot">High demand</span></div>
@@ -90,7 +127,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>1,000 openings</span></div>
       <div class="pay">$13–$15/hour</div>
       <div class="skills"><span class="skill">Smartphone</span><span class="skill">Video recording</span><span class="skill">Attention to detail</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/0f435bd2-e7f0-4d24-9e32-de34b71c2a97?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/0f435bd2-e7f0-4d24-9e32-de34b71c2a97?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="video data entry specialist (latam) video / latam attention to detail data annotation household tasks">
       <div class="jobtop"><span class="category">Video / LATAM</span><span class="hot">High demand</span></div>
@@ -98,7 +136,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>100 openings</span></div>
       <div class="pay">$6/hour</div>
       <div class="skills"><span class="skill">Attention to detail</span><span class="skill">Data annotation</span><span class="skill">Household tasks</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/25977272-dca9-4b3a-a676-51bdfeae0a3d?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/25977272-dca9-4b3a-a676-51bdfeae0a3d?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="at-home video recorder (latam) video / latam smartphone video recording attention to detail">
       <div class="jobtop"><span class="category">Video / LATAM</span><span class="hot">High demand</span></div>
@@ -106,7 +145,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>1,000 openings</span></div>
       <div class="pay">$6/hour</div>
       <div class="skills"><span class="skill">Smartphone</span><span class="skill">Video recording</span><span class="skill">Attention to detail</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/a1ecbac3-a024-4732-bce7-7ac2e447571d?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/a1ecbac3-a024-4732-bce7-7ac2e447571d?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="gravador(a) de vídeos com smartphone video / portuguese captura de vídeo atenção a detalhes tarefas domésticas">
       <div class="jobtop"><span class="category">Video / Portuguese</span><span class="hot">High demand</span></div>
@@ -114,7 +154,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>1,000 openings</span></div>
       <div class="pay">$6/hour</div>
       <div class="skills"><span class="skill">Captura de vídeo</span><span class="skill">Atenção a detalhes</span><span class="skill">Tarefas domésticas</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/15313f3d-5600-4d96-b45f-b8dfafbee976?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/15313f3d-5600-4d96-b45f-b8dfafbee976?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="veterans program special program analytical thinking problem-solving decision-making">
       <div class="jobtop"><span class="category">Special program</span></div>
@@ -122,7 +163,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>100 openings</span></div>
       <div class="pay">$80–$170/hour</div>
       <div class="skills"><span class="skill">Analytical thinking</span><span class="skill">Problem-solving</span><span class="skill">Decision-making</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/b06fa280-dbd8-4239-934b-0fa567df3980?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/b06fa280-dbd8-4239-934b-0fa567df3980?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="veterans program special program analytical thinking problem-solving decision-making">
       <div class="jobtop"><span class="category">Special program</span></div>
@@ -130,7 +172,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>100 openings</span></div>
       <div class="pay">$80–$170/hour</div>
       <div class="skills"><span class="skill">Analytical thinking</span><span class="skill">Problem-solving</span><span class="skill">Decision-making</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/b3a3b6bc-ce14-4231-84c2-94a836311a42?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/b3a3b6bc-ce14-4231-84c2-94a836311a42?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="senior physician adjudicator – internal/family medicine medical / expert adjudication judgment guideline expertise gap-state precision">
       <div class="jobtop"><span class="category">Medical / Expert</span></div>
@@ -138,7 +181,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>100 openings</span></div>
       <div class="pay">$80–$115/hour</div>
       <div class="skills"><span class="skill">Adjudication judgment</span><span class="skill">Guideline expertise</span><span class="skill">Gap-state precision</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/7858b94a-d368-4502-8cc6-9a203c02002d?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/7858b94a-d368-4502-8cc6-9a203c02002d?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
     <article class="job" data-search="nurse practitioner/physician assistant medical / healthcare gap state tracking transcript evidence close-call judgment">
       <div class="jobtop"><span class="category">Medical / Healthcare</span><span class="hot">High demand</span></div>
@@ -146,7 +190,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>100 openings</span></div>
       <div class="pay">$50–$75/hour</div>
       <div class="skills"><span class="skill">Gap state tracking</span><span class="skill">Transcript evidence</span><span class="skill">Close-call judgment</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/3da41454-921e-482b-81ee-ddefdbbcfe88?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/3da41454-921e-482b-81ee-ddefdbbcfe88?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="family medicine physician medical / healthcare preventive care guidelines chronic disease monitoring ehr chart review">
@@ -155,7 +200,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>100 openings</span></div>
       <div class="pay">$80–$105/hour</div>
       <div class="skills"><span class="skill">Preventive care guidelines</span><span class="skill">Chronic disease monitoring</span><span class="skill">EHR chart review</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/d2e8dad0-8338-4b10-9d7b-4edf2bdbada3?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/d2e8dad0-8338-4b10-9d7b-4edf2bdbada3?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="internal medicine physician medical / healthcare preventive care guidelines chronic disease monitoring ehr chart review">
@@ -164,7 +210,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>100 openings</span></div>
       <div class="pay">$80–$115/hour</div>
       <div class="skills"><span class="skill">Preventive care guidelines</span><span class="skill">Chronic disease monitoring</span><span class="skill">EHR chart review</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/39819799-58d7-4fa3-a791-a44bfb2072f1?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/39819799-58d7-4fa3-a791-a44bfb2072f1?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="cleared recruiter recruiting full-cycle recruiting clearance fluency cleared sourcing">
@@ -173,7 +220,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>1 opening</span></div>
       <div class="pay">$35–$65/hour</div>
       <div class="skills"><span class="skill">Full-cycle recruiting</span><span class="skill">Clearance fluency</span><span class="skill">Cleared sourcing</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/dd2262d7-33af-410c-843e-1ab0045530a9?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/dd2262d7-33af-410c-843e-1ab0045530a9?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="recruiter recruiting sourcing recruitment pipeline remote work self-management">
@@ -182,7 +230,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>1 opening</span></div>
       <div class="pay">$40–$55/hour</div>
       <div class="skills"><span class="skill">Sourcing</span><span class="skill">Recruitment pipeline</span><span class="skill">Remote work self-management</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/73f52141-bcaf-44bb-91fc-8279638ff095?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/73f52141-bcaf-44bb-91fc-8279638ff095?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="cybersecurity challenge expert (tryhackme) technology / cybersecurity cybersecurity cryptanalysis system recovery and verification">
@@ -191,7 +240,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>100 openings</span></div>
       <div class="pay">$60–$120/hour</div>
       <div class="skills"><span class="skill">Cybersecurity</span><span class="skill">Cryptanalysis</span><span class="skill">System recovery and verification</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/f4f3539d-94f1-4610-bcde-49569eeabe06?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/f4f3539d-94f1-4610-bcde-49569eeabe06?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="audit and controls reviewer finance / audit internal audit external audit senior auditor">
@@ -200,7 +250,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>10 openings</span></div>
       <div class="pay">$30–$90/hour</div>
       <div class="skills"><span class="skill">Internal audit</span><span class="skill">External audit</span><span class="skill">Senior auditor</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/96aef7a9-da0f-43c9-957a-a6e12904bd22?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/96aef7a9-da0f-43c9-957a-a6e12904bd22?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="outpatient primary care physician medical / healthcare patient assessment chronic disease management diagnosis">
@@ -209,7 +260,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>100 openings</span></div>
       <div class="pay">$70–$100/hour</div>
       <div class="skills"><span class="skill">Patient assessment</span><span class="skill">Chronic disease management</span><span class="skill">Diagnosis</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/f470446c-621b-47c0-a946-6683111ea054?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/f470446c-621b-47c0-a946-6683111ea054?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="deployment strategist, enterprise ai ai / engineering enterprise ai workflow design ai agent evaluation enterprise deployment">
@@ -218,7 +270,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>1 opening</span></div>
       <div class="pay">$240,000–$360,000/year</div>
       <div class="skills"><span class="skill">Enterprise AI workflow design</span><span class="skill">AI agent evaluation</span><span class="skill">Enterprise deployment</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/bb55ec4e-3cb8-4bbc-87fb-63cb8740d17a?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/bb55ec4e-3cb8-4bbc-87fb-63cb8740d17a?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="engineering manager, ai platforms ai / engineering team management ai engineering python">
@@ -227,7 +280,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>1 opening</span></div>
       <div class="pay">$300,000–$450,000/year</div>
       <div class="skills"><span class="skill">Team management</span><span class="skill">AI engineering</span><span class="skill">Python</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/734e6aff-6a2a-488c-aa69-fabc32dc91ab?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/734e6aff-6a2a-488c-aa69-fabc32dc91ab?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="associate forward deployed engineer (afde) technology / engineering python sql data workflows">
@@ -236,7 +290,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>1 opening</span></div>
       <div class="pay">$40–$60/hour</div>
       <div class="skills"><span class="skill">Python</span><span class="skill">SQL</span><span class="skill">Data workflows</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/b1316606-46fb-4c3d-a4f9-5a2368e88d70?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/b1316606-46fb-4c3d-a4f9-5a2368e88d70?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="family medicine physician medical / healthcare family medicine outpatient care primary care">
@@ -245,7 +300,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>10 openings</span></div>
       <div class="pay">$70–$100/hour</div>
       <div class="skills"><span class="skill">Family medicine</span><span class="skill">Outpatient care</span><span class="skill">Primary care</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/d353632a-dbc3-4b44-b868-902c4b14bd41?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/d353632a-dbc3-4b44-b868-902c4b14bd41?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="freecad design expert engineering / cad freecad mechanical design parametric modeling">
@@ -254,7 +310,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>25 openings</span></div>
       <div class="pay">$60–$90/hour</div>
       <div class="skills"><span class="skill">FreeCAD</span><span class="skill">Mechanical design</span><span class="skill">Parametric modeling</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/332445d1-8422-415d-b9f2-8fa264a59838?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/332445d1-8422-415d-b9f2-8fa264a59838?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="mechanical cad design expert engineering / cad mechanical engineering cad solidworks">
@@ -263,7 +320,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>25 openings</span></div>
       <div class="pay">$60–$90/hour</div>
       <div class="skills"><span class="skill">Mechanical engineering</span><span class="skill">CAD</span><span class="skill">SolidWorks</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/db7d43a7-65e5-495c-91d7-fef54e971932?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/db7d43a7-65e5-495c-91d7-fef54e971932?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="generalist ai trainer ai / training image evaluation visual content image editing">
@@ -272,7 +330,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>1,031 openings</span></div>
       <div class="pay">$21–$45/hour</div>
       <div class="skills"><span class="skill">Image evaluation</span><span class="skill">Visual content</span><span class="skill">Image editing</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/e4103061-f0e7-49a2-8fb2-e1a81e762cd0?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/e4103061-f0e7-49a2-8fb2-e1a81e762cd0?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="enfermero/a (méxico) medical / spanish-language care coordination clinical triage clinical judgment">
@@ -281,7 +340,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>100 openings</span></div>
       <div class="pay">$70–$83/hour</div>
       <div class="skills"><span class="skill">Care coordination</span><span class="skill">Clinical triage</span><span class="skill">Clinical judgment</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/d1684a63-4792-49bc-a956-dbf5245fe644?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/d1684a63-4792-49bc-a956-dbf5245fe644?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="directional surveyor / drilling engineer (magnetic single-shot and multi-shot film) engineering / energy survey film reading wellbore survey qc directional drilling">
@@ -290,7 +350,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>2 openings</span></div>
       <div class="pay">$20–$60/hour</div>
       <div class="skills"><span class="skill">Survey film reading</span><span class="skill">Wellbore survey QC</span><span class="skill">Directional drilling</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/f22372de-ebdc-4720-ad91-2949810127e9?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/f22372de-ebdc-4720-ad91-2949810127e9?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="uas and robotics sme engineering / robotics uas operations robotics systems technical writing">
@@ -299,7 +360,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>10 openings</span></div>
       <div class="pay">$80–$250/hour</div>
       <div class="skills"><span class="skill">UAS operations</span><span class="skill">Robotics systems</span><span class="skill">Technical writing</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/9318f7f5-c848-42f6-b0bf-6f9f0a7feb37?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/9318f7f5-c848-42f6-b0bf-6f9f0a7feb37?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="rocket and advanced defense sme engineering / defense guidance and control systems technical training technical troubleshooting">
@@ -308,7 +370,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>10 openings</span></div>
       <div class="pay">$80–$250/hour</div>
       <div class="skills"><span class="skill">Guidance and control systems</span><span class="skill">Technical training</span><span class="skill">Technical troubleshooting</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/553862b4-a7dd-4085-9ac6-4f670a16d6ec?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/553862b4-a7dd-4085-9ac6-4f670a16d6ec?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="aircraft and naval platform sme engineering / defense drone systems avionics naval platforms">
@@ -317,7 +380,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>15 openings</span></div>
       <div class="pay">$80–$250/hour</div>
       <div class="skills"><span class="skill">Drone systems</span><span class="skill">Avionics</span><span class="skill">Naval platforms</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/06a50705-f4e9-4e6f-9ac6-7d5dddac74f4?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/06a50705-f4e9-4e6f-9ac6-7d5dddac74f4?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="firearms and ammunition specialist technical / review technical expertise systems knowledge technical documentation review">
@@ -326,7 +390,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>10 openings</span></div>
       <div class="pay">$80–$250/hour</div>
       <div class="skills"><span class="skill">Technical expertise</span><span class="skill">Systems knowledge</span><span class="skill">Technical documentation review</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/db51ec5c-7c9c-4cff-9d49-b17f1cf111ec?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/db51ec5c-7c9c-4cff-9d49-b17f1cf111ec?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
     </article>
 
     <article class="job" data-search="fp&amp;a analyst finance / analytics financial planning and forecasting cloud compute cost management financial modeling">
@@ -335,12 +400,80 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div class="meta"><span>Micro1</span><span>·</span><span>1 opening</span></div>
       <div class="pay">$180,000–$240,000/year</div>
       <div class="skills"><span class="skill">Financial planning and forecasting</span><span class="skill">Cloud compute cost management</span><span class="skill">Financial modeling</span></div>
-      <a class="apply" href="https://jobs.micro1.ai/post/e376dad8-dfdd-4bea-8c32-f51d1c3219cd?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer">View details &amp; apply <span>↗</span></a>
-    </article></div><div class="empty" id="empty">No matching opportunities. Try another search.</div></section>
-<div class="disclosure"><strong>Referral transparency:</strong> Some application links on this site are referral links. If you apply through one, the site owner may receive referral credit. This does not change the application process or guarantee selection, work, or earnings. Job details, eligibility, availability and final pay are determined by the hiring platform and may change.</div>
-</main><footer class="wrap"><span>© 2026 TaskBridge</span><span>Independent opportunity directory · Not an employer</span></footer>
+      <p class="eligibility"><b data-i18n="locationLabel">Location & eligibility:</b> <span data-i18n="checkRole">Check requirements on the hiring platform</span></p>
+      <div class="job-actions"><a class="apply" href="https://jobs.micro1.ai/post/e376dad8-dfdd-4bea-8c32-f51d1c3219cd?referralCode=d6a4778e-a9ab-4629-bee7-6377c4947e37&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="noopener noreferrer"><span data-i18n="apply">View details &amp; apply</span> <span>↗</span></a><button class="share-job" type="button" data-i18n="share">Share ↗</button></div>
+    </article></div><div class="empty" id="empty" data-i18n="empty">No matching opportunities. Try another search.</div></section>
+<section class="content-section" id="how"><div class="sectionhead"><div><h2 data-i18n="howTitle">How TaskBridge works</h2><p class="sub">A clear path from discovery to application.</p></div></div><div class="content-grid"><article class="info-card"><span class="number">01 / DISCOVER</span><h3>Find relevant roles</h3><p>Search by job title, skills or category, then narrow the list with simple filters.</p></article><article class="info-card"><span class="number">02 / REVIEW</span><h3>Check the details</h3><p>Review pay, skills and the original listing. Confirm location, eligibility and current availability on the hiring platform.</p></article><article class="info-card"><span class="number">03 / APPLY</span><h3>Apply at the source</h3><p>Open the original opportunity and complete your application on the hiring platform.</p></article></div></section>
+<section class="content-section" id="about"><div class="sectionhead"><div><h2 data-i18n="aboutTitle">About TaskBridge</h2><p class="sub">A simple independent directory for discovering remote-work opportunities.</p></div></div><div class="info-card"><p>TaskBridge helps people discover selected opportunities in one place. We are an independent directory, not a recruiter or employer. Listings are provided for discovery and may change or close without notice. Always verify the original job post, employer details, eligibility, location, contract terms and payment conditions before sharing personal information or applying.</p></div></section>
+<section class="content-section" id="privacy"><div class="sectionhead"><div><h2>Privacy &amp; terms</h2><p class="sub">Simple information about using TaskBridge.</p></div></div><div class="info-card"><h3>Privacy</h3><p>TaskBridge is a static opportunity directory. It does not ask you to create an account or submit personal information. Saved jobs and display preferences are stored locally in your browser on your device. When you open an application link, the destination platform may collect information under its own privacy policy.</p><h3>Terms of use</h3><p>Use TaskBridge for personal job discovery. Listings, pay details and availability can change; verify all information with the original hiring platform. TaskBridge is independent and is not an employer, recruiter or representative of the listed platforms. Referral links may provide referral credit to the site owner and do not affect selection or guarantee income.</p><p>Do not send passwords, payment details or sensitive documents to anyone claiming to represent TaskBridge. External applications are completed on third-party websites and are subject to their terms.</p></div></section>
+<section class="content-section" id="faq"><div class="sectionhead"><div><h2 data-i18n="faqTitle">Frequently asked questions</h2><p class="sub">Important details before you apply.</p></div></div><div class="faq-list"><details><summary>Are these jobs guaranteed to be available in Morocco?</summary><p>No. Eligibility varies by role and can change. Open the original listing and confirm accepted countries, work location, language and experience requirements before applying.</p></details><details><summary>Does TaskBridge hire candidates?</summary><p>No. TaskBridge is an independent opportunity directory. Applications and hiring decisions are handled by the platform or organization shown on each listing.</p></details><details><summary>Are the displayed pay ranges guaranteed?</summary><p>No. Pay information is shown as listed in the source at the time the directory was prepared. Confirm the current rate, currency, contract type and payment terms on the original listing.</p></details><details><summary>Does applying through a referral link guarantee selection?</summary><p>No. A referral link does not guarantee an interview, selection, work or income. It may provide referral credit to the site owner, as explained in the transparency notice below.</p></details><details><summary>How can I report a closed or incorrect opportunity?</summary><p>Use the original hiring platform to verify the listing. TaskBridge does not currently provide live job-status monitoring, so a listing may become unavailable after it is added here.</p></details></div></section>
+<section class="contact-panel" id="contact"><div><h2 data-i18n="contactTitle">Need help with a specific opportunity?</h2><p>For application status, eligibility or account questions, contact the hiring platform directly through its official support channels.</p></div><a href="https://micro1.ai/" target="_blank" rel="noopener noreferrer">Visit Micro1 ↗</a></section>
+<div class="disclosure"><strong data-i18n="disclosureTitle">Referral transparency:</strong> <span data-i18n="disclosureText">Some application links on this site are referral links. If you apply through one, the site owner may receive referral credit. This does not change the application process or guarantee selection, work, or earnings. Job details, eligibility, availability and final pay are determined by the hiring platform and may change.</span></div>
+</main><footer class="wrap"><span>© 2026 TaskBridge · Built for opportunity discovery</span><span><a href="#about" data-i18n="navAbout">About</a> · <a href="#faq" data-i18n="navFaq">FAQ</a> · <a href="#contact">Contact guidance</a> · <span data-i18n="footer">Independent opportunity directory · Not an employer</span></span><a href="#privacy">Privacy &amp; Terms</a></footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TaskBridge","url":"https://abdelhaq795.github.io/taskbridge/","description":"An independent directory of selected remote-work opportunities."}</script>
 <script>
-const input=document.getElementById('search'), cards=[...document.querySelectorAll('.job')], count=document.getElementById('count'), empty=document.getElementById('empty');
-function filter(){const q=input.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const show=c.dataset.search.includes(q);c.style.display=show?'flex':'none';if(show)n++});count.textContent=n+' opportunit'+(n===1?'y':'ies');empty.style.display=n?'none':'block'}
-input.addEventListener('input',filter);
+const input=document.getElementById('search'), grid=document.getElementById('grid'), cards=[...document.querySelectorAll('.job')], count=document.getElementById('count'), empty=document.getElementById('empty'), categoryFilter=document.getElementById('categoryFilter'), payFilter=document.getElementById('payFilter'), sortJobs=document.getElementById('sortJobs');
+const originalOrder=[...cards];
+const categories=[...new Set(cards.map(c=>c.querySelector('.category')?.textContent.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+categories.forEach(cat=>{const o=document.createElement('option');o.value=cat.toLowerCase();o.textContent=cat;categoryFilter.appendChild(o)});
+document.getElementById('totalJobs').textContent=cards.length;
+const words={
+ en:{browse:'Browse opportunities ↘',eyebrow:'Remote work opportunities',headline:'Find work that moves you forward.',lead:'Explore selected opportunities, review the requirements and apply directly through the hiring platform.',eligibilityTitle:'Before you apply:',eligibilityText:'Opportunities may have country, experience or language restrictions. Applicants in Morocco and elsewhere should confirm eligibility, work location and payment terms on the hiring platform.',search:'Search jobs, skills or categories…',openJobs:'Open opportunities',review:'Review each role carefully before applying.',locationLabel:'Location & eligibility:',checkRole:'Check requirements on the hiring platform',apply:'View details & apply',empty:'No matching opportunities. Try another search.',disclosureTitle:'Referral transparency:',disclosureText:'Some application links on this site are referral links. If you apply through one, the site owner may receive referral credit. This does not change the application process or guarantee selection, work, or earnings. Job details, eligibility, availability and final pay are determined by the hiring platform and may change.',footer:'Independent opportunity directory · Not an employer'},
+fr:{browse:'Voir les offres ↘',eyebrow:'Offres de travail à distance',headline:'Trouvez une opportunité pour avancer.',lead:'Découvrez des offres sélectionnées, vérifiez les exigences et postulez directement sur la plateforme de recrutement.',eligibilityTitle:'Avant de postuler :',eligibilityText:'Certaines offres imposent des conditions de pays, d’expérience ou de langue. Depuis le Maroc ou ailleurs, vérifiez l’éligibilité, le lieu de travail et les modalités de paiement sur la plateforme.',search:'Rechercher un poste, une compétence ou une catégorie…',openJobs:'Offres disponibles',review:'Vérifiez attentivement chaque offre avant de postuler.',locationLabel:'Lieu et éligibilité :',checkRole:'Vérifier les conditions sur la plateforme',apply:'Détails et candidature',empty:'Aucune offre correspondante. Essayez une autre recherche.',disclosureTitle:'Transparence des liens de recommandation :',disclosureText:'Certains liens de candidature sont des liens de recommandation. Si vous postulez via ces liens, le propriétaire du site peut recevoir un crédit de recommandation. Cela ne modifie pas le processus de candidature et ne garantit ni sélection, ni travail, ni revenus. Les détails, l’éligibilité, la disponibilité et la rémunération finale sont déterminés par la plateforme et peuvent changer.',footer:'Annuaire indépendant d’opportunités · Pas un employeur'},
+ es:{browse:'Ver oportunidades ↘',eyebrow:'Oportunidades de trabajo remoto',headline:'Encuentra trabajo y avanza.',lead:'Explora oportunidades seleccionadas, revisa los requisitos y solicita directamente en la plataforma de contratación.',eligibilityTitle:'Antes de solicitar:',eligibilityText:'Algunas oportunidades tienen restricciones de país, experiencia o idioma. Desde Marruecos o cualquier otro lugar, confirma la elegibilidad, la ubicación del trabajo y las condiciones de pago en la plataforma.',search:'Buscar empleos, habilidades o categorías…',openJobs:'Oportunidades disponibles',review:'Revisa cada puesto antes de solicitarlo.',locationLabel:'Ubicación y elegibilidad:',checkRole:'Consulta los requisitos en la plataforma',apply:'Ver detalles y solicitar',empty:'No hay oportunidades coincidentes. Prueba otra búsqueda.',disclosureTitle:'Transparencia de referencias:',disclosureText:'Algunos enlaces de solicitud son enlaces de referencia. Si solicitas mediante uno de ellos, el propietario del sitio puede recibir crédito por referencia. Esto no cambia el proceso ni garantiza selección, trabajo o ingresos. La plataforma determina los detalles, la elegibilidad, la disponibilidad y el pago final.',footer:'Directorio independiente de oportunidades · No somos empleadores'},
+ zh:{browse:'浏览职位 ↘',eyebrow:'远程工作机会',headline:'寻找机会，迈向下一步。',lead:'浏览精选职位，查看要求，并直接通过招聘平台申请。',eligibilityTitle:'申请前请注意：',eligibilityText:'部分职位可能对国家、经验或语言有限制。无论您身在摩洛哥还是其他地区，请在招聘平台确认资格、工作地点和付款条件。',search:'搜索职位、技能或类别…',openJobs:'开放职位',review:'申请前请仔细查看每个职位的要求。',locationLabel:'地点与申请资格：',checkRole:'请在招聘平台查看要求',apply:'查看详情并申请',empty:'没有符合条件的职位，请尝试其他搜索。',disclosureTitle:'推荐链接透明说明：',disclosureText:'本网站部分申请链接为推荐链接。通过这些链接申请，网站所有者可能获得推荐奖励。这不会改变申请流程，也不保证录用、工作或收入。职位详情、资格、可用性和最终报酬由招聘平台决定，并可能发生变化。',footer:'独立机会目录 · 非雇主'},
+ hi:{browse:'अवसर देखें ↘',eyebrow:'रिमोट काम के अवसर',headline:'ऐसा काम खोजें जो आपको आगे बढ़ाए।',lead:'चुने हुए अवसर देखें, आवश्यकताएँ जाँचें और भर्ती प्लेटफ़ॉर्म पर सीधे आवेदन करें।',eligibilityTitle:'आवेदन से पहले:',eligibilityText:'कुछ अवसरों में देश, अनुभव या भाषा संबंधी शर्तें हो सकती हैं। मोरक्को या किसी अन्य स्थान से आवेदन करने से पहले पात्रता, कार्य-स्थान और भुगतान की शर्तें जाँचें।',search:'नौकरी, कौशल या श्रेणी खोजें…',openJobs:'उपलब्ध अवसर',review:'आवेदन से पहले हर भूमिका की शर्तें ध्यान से पढ़ें।',locationLabel:'स्थान और पात्रता:',checkRole:'प्लेटफ़ॉर्म पर आवश्यकताएँ जाँचें',apply:'विवरण देखें और आवेदन करें',empty:'कोई मेल खाता अवसर नहीं मिला। दूसरी खोज करें।',disclosureTitle:'रेफ़रल लिंक की पारदर्शिता:',disclosureText:'इस साइट के कुछ आवेदन लिंक रेफ़रल लिंक हैं। इनके माध्यम से आवेदन करने पर साइट मालिक को रेफ़रल क्रेडिट मिल सकता है। इससे आवेदन प्रक्रिया नहीं बदलती और चयन, काम या कमाई की गारंटी नहीं मिलती। नौकरी का विवरण, पात्रता, उपलब्धता और अंतिम भुगतान भर्ती प्लेटफ़ॉर्म तय करता है।',footer:'स्वतंत्र अवसर निर्देशिका · नियोक्ता नहीं'},
+ pt:{browse:'Ver oportunidades ↘',eyebrow:'Oportunidades de trabalho remoto',headline:'Encontre trabalho e avance.',lead:'Explore oportunidades selecionadas, confira os requisitos e candidate-se diretamente na plataforma de contratação.',eligibilityTitle:'Antes de se candidatar:',eligibilityText:'Algumas oportunidades têm restrições de país, experiência ou idioma. No Marrocos ou em qualquer outro lugar, confirme a elegibilidade, o local de trabalho e as condições de pagamento na plataforma.',search:'Pesquisar vagas, competências ou categorias…',openJobs:'Oportunidades disponíveis',review:'Confira cada vaga com atenção antes de se candidatar.',locationLabel:'Localização e elegibilidade:',checkRole:'Consulte os requisitos na plataforma',apply:'Ver detalhes e candidatar-se',empty:'Nenhuma oportunidade encontrada. Tente outra pesquisa.',disclosureTitle:'Transparência dos links de indicação:',disclosureText:'Alguns links de candidatura neste site são links de indicação. Se você se candidatar por eles, o proprietário do site poderá receber crédito de indicação. Isso não altera o processo nem garante seleção, trabalho ou rendimentos. Os detalhes, a elegibilidade, a disponibilidade e o pagamento final são definidos pela plataforma.',footer:'Diretório independente de oportunidades · Não somos empregadores'},
+ bn:{browse:'সুযোগ দেখুন ↘',eyebrow:'রিমোট কাজের সুযোগ',headline:'এমন কাজ খুঁজুন যা আপনাকে এগিয়ে নেবে।',lead:'নির্বাচিত কাজের সুযোগ দেখুন, শর্ত যাচাই করুন এবং নিয়োগ প্ল্যাটফর্মে সরাসরি আবেদন করুন।',eligibilityTitle:'আবেদনের আগে:',eligibilityText:'কিছু সুযোগে দেশ, অভিজ্ঞতা বা ভাষার শর্ত থাকতে পারে। মরক্কো বা অন্য যেখান থেকেই আবেদন করুন, যোগ্যতা, কাজের স্থান ও পেমেন্টের শর্ত প্ল্যাটফর্মে যাচাই করুন।',search:'চাকরি, দক্ষতা বা বিভাগ খুঁজুন…',openJobs:'উপলভ্য সুযোগ',review:'আবেদনের আগে প্রতিটি পদের শর্ত ভালোভাবে পড়ুন।',locationLabel:'অবস্থান ও যোগ্যতা:',checkRole:'প্ল্যাটফর্মে শর্ত যাচাই করুন',apply:'বিস্তারিত দেখুন ও আবেদন করুন',empty:'মিল থাকা কোনো সুযোগ পাওয়া যায়নি। অন্যভাবে খুঁজুন।',disclosureTitle:'রেফারেল লিংকের স্বচ্ছতা:',disclosureText:'এই সাইটের কিছু আবেদন লিংক রেফারেল লিংক। এসব লিংকের মাধ্যমে আবেদন করলে সাইটের মালিক রেফারেল ক্রেডিট পেতে পারেন। এতে আবেদন প্রক্রিয়া বদলায় না এবং চাকরি, নির্বাচন বা আয়ের নিশ্চয়তা দেয় না। কাজের বিবরণ, যোগ্যতা, প্রাপ্যতা ও চূড়ান্ত পারিশ্রমিক নিয়োগ প্ল্যাটফর্ম নির্ধারণ করে।',footer:'স্বাধীন কাজের সুযোগের তালিকা · নিয়োগকর্তা নয়'},
+ ru:{browse:'Смотреть вакансии ↘',eyebrow:'Возможности удалённой работы',headline:'Найдите работу для движения вперёд.',lead:'Изучайте выбранные вакансии, проверяйте требования и подавайте заявку напрямую на платформе работодателя.',eligibilityTitle:'Перед подачей заявки:',eligibilityText:'Для некоторых вакансий действуют ограничения по стране, опыту или языку. Находясь в Марокко или другой стране, проверьте требования, место работы и условия оплаты на платформе.',search:'Поиск вакансий, навыков или категорий…',openJobs:'Доступные вакансии',review:'Внимательно изучите требования каждой вакансии.',locationLabel:'Местоположение и требования:',checkRole:'Проверьте требования на платформе',apply:'Подробнее и откликнуться',empty:'Подходящих вакансий не найдено. Попробуйте другой запрос.',disclosureTitle:'Информация о реферальных ссылках:',disclosureText:'Некоторые ссылки на этом сайте являются реферальными. Если вы подадите заявку по такой ссылке, владелец сайта может получить реферальное вознаграждение. Это не меняет процесс подачи заявки и не гарантирует отбор, работу или доход. Условия, доступность, требования и окончательная оплата определяются платформой.',footer:'Независимый каталог возможностей · Не работодатель'},
+ ur:{browse:'مواقع دیکھیں ↙',eyebrow:'آن لائن اور ریموٹ ملازمتیں',headline:'ایسا کام تلاش کریں جو آپ کو آگے بڑھائے۔',lead:'منتخب مواقع دیکھیں، شرائط پڑھیں اور بھرتی کے پلیٹ فارم پر براہِ راست درخواست دیں۔',eligibilityTitle:'درخواست دینے سے پہلے:',eligibilityText:'کچھ مواقع میں ملک، تجربے یا زبان کی پابندیاں ہو سکتی ہیں۔ مراکش یا کسی بھی دوسرے ملک سے درخواست دینے سے پہلے اہلیت، کام کی جگہ اور ادائیگی کی شرائط چیک کریں۔',search:'ملازمت، مہارت یا شعبہ تلاش کریں…',openJobs:'دستیاب مواقع',review:'درخواست سے پہلے ہر ملازمت کی شرائط غور سے پڑھیں۔',locationLabel:'مقام اور اہلیت:',checkRole:'پلیٹ فارم پر شرائط دیکھیں',apply:'تفصیلات اور درخواست',empty:'کوئی موزوں موقع نہیں ملا۔ دوبارہ تلاش کریں۔',disclosureTitle:'ریفرل لنکس کی وضاحت:',disclosureText:'اس ویب سائٹ کے کچھ درخواست کے لنکس ریفرل لنکس ہیں۔ ان کے ذریعے درخواست دینے پر ویب سائٹ کے مالک کو ریفرل کریڈٹ مل سکتا ہے۔ اس سے درخواست کا عمل تبدیل نہیں ہوتا اور ملازمت یا آمدنی کی ضمانت نہیں ملتی۔ ملازمت کی تفصیلات، اہلیت، دستیابی اور حتمی ادائیگی بھرتی کا پلیٹ فارم طے کرتا ہے۔',footer:'آزاد مواقع کی فہرست · آجر نہیں'},
+
+ ar:{browse:'تصفح الفرص ↙',eyebrow:'فرص عمل عن بُعد',headline:'اكتشف فرصة تقرّبك من هدفك المهني.',lead:'تعرّف على فرص مختارة، وراجع الشروط، وقدّم طلبك مباشرة عبر منصة التوظيف.',eligibilityTitle:'قبل التقديم:',eligibilityText:'قد تشترط بعض الفرص بلداً أو خبرة أو لغة محددة. سواء كنت في المغرب أو في بلد آخر، تأكد من الأهلية ومكان العمل وشروط الدفع على منصة التوظيف.',search:'ابحث عن وظيفة أو مهارة أو مجال…',openJobs:'الفرص المتاحة',review:'راجع شروط كل فرصة بعناية قبل التقديم.',locationLabel:'الموقع وشروط الأهلية:',checkRole:'تحقق من الشروط على منصة التوظيف',apply:'التفاصيل والتقديم',empty:'لم نعثر على فرص مطابقة. جرّب بحثاً آخر.',disclosureTitle:'شفافية روابط الإحالة:',disclosureText:'بعض روابط التقديم في هذا الموقع هي روابط إحالة. إذا قدمت عبر أحدها، فقد يحصل صاحب الموقع على رصيد إحالة. هذا لا يغيّر عملية التقديم ولا يضمن القبول أو العمل أو الدخل. منصة التوظيف هي التي تحدد تفاصيل الوظيفة والأهلية والتوفر والأجر النهائي، وقد تتغير هذه المعلومات.',footer:'دليل مستقل للفرص · لسنا جهة توظيف'}
+};
+const extraWords={
+ en:{allCategories:'All categories',anyPay:'Any listed pay',hourly:'Hourly pay',yearly:'Annual pay',recommended:'Recommended order',highest:'Highest listed pay',lowest:'Lowest listed pay',titleSort:'Title A–Z',share:'Share ↗'},
+ fr:{allCategories:'Toutes les catégories',anyPay:'Tout salaire indiqué',hourly:'Paiement horaire',yearly:'Salaire annuel',recommended:'Ordre recommandé',highest:'Salaire le plus élevé',lowest:'Salaire le plus bas',titleSort:'Titre A–Z',share:'Partager ↗'},
+ es:{allCategories:'Todas las categorías',anyPay:'Cualquier salario indicado',hourly:'Pago por hora',yearly:'Pago anual',recommended:'Orden recomendado',highest:'Salario más alto',lowest:'Salario más bajo',titleSort:'Título A–Z',share:'Compartir ↗'},
+ ar:{allCategories:'جميع المجالات',anyPay:'أي أجر معلن',hourly:'أجر بالساعة',yearly:'أجر سنوي',recommended:'الترتيب المقترح',highest:'الأعلى أجراً',lowest:'الأقل أجراً',titleSort:'العنوان أ–ي',share:'مشاركة ↗'},
+ zh:{allCategories:'所有类别',anyPay:'所有已列薪酬',hourly:'时薪',yearly:'年薪',recommended:'推荐排序',highest:'薪酬从高到低',lowest:'薪酬从低到高',titleSort:'标题 A–Z',share:'分享 ↗'},
+ hi:{allCategories:'सभी श्रेणियाँ',anyPay:'कोई भी सूचीबद्ध वेतन',hourly:'प्रति घंटा वेतन',yearly:'वार्षिक वेतन',recommended:'अनुशंसित क्रम',highest:'सबसे अधिक वेतन',lowest:'सबसे कम वेतन',titleSort:'शीर्षक A–Z',share:'शेयर करें ↗'},
+ pt:{allCategories:'Todas as categorias',anyPay:'Qualquer remuneração',hourly:'Pagamento por hora',yearly:'Pagamento anual',recommended:'Ordem recomendada',highest:'Maior remuneração',lowest:'Menor remuneração',titleSort:'Título A–Z',share:'Partilhar ↗'},
+ bn:{allCategories:'সব বিভাগ',anyPay:'যেকোনো তালিকাভুক্ত বেতন',hourly:'ঘণ্টাভিত্তিক বেতন',yearly:'বার্ষিক বেতন',recommended:'প্রস্তাবিত ক্রম',highest:'সর্বোচ্চ বেতন',lowest:'সর্বনিম্ন বেতন',titleSort:'শিরোনাম A–Z',share:'শেয়ার করুন ↗'},
+ ru:{allCategories:'Все категории',anyPay:'Любая указанная оплата',hourly:'Почасовая оплата',yearly:'Годовая оплата',recommended:'Рекомендуемый порядок',highest:'Сначала высокая оплата',lowest:'Сначала низкая оплата',titleSort:'Название А–Я',share:'Поделиться ↗'},
+ ur:{allCategories:'تمام شعبے',anyPay:'کوئی بھی درج شدہ معاوضہ',hourly:'فی گھنٹہ معاوضہ',yearly:'سالانہ معاوضہ',recommended:'تجویز کردہ ترتیب',highest:'سب سے زیادہ معاوضہ',lowest:'سب سے کم معاوضہ',titleSort:'عنوان A–Z',share:'شیئر کریں ↗'}
+};
+const navWords={
+ en:{navJobs:'Opportunities',navHow:'How it works',navAbout:'About',navFaq:'FAQ',explore:'Explore opportunities',howItWorks:'How it works',howTitle:'How TaskBridge works',aboutTitle:'About TaskBridge',faqTitle:'Frequently asked questions',contactTitle:'Need help with a specific opportunity?'},
+ fr:{navJobs:'Offres',navHow:'Fonctionnement',navAbout:'À propos',navFaq:'FAQ',explore:'Découvrir les offres',howItWorks:'Fonctionnement',howTitle:'Comment fonctionne TaskBridge',aboutTitle:'À propos de TaskBridge',faqTitle:'Questions fréquentes',contactTitle:'Besoin d’aide sur une offre ?'},
+ es:{navJobs:'Oportunidades',navHow:'Cómo funciona',navAbout:'Acerca de',navFaq:'Preguntas',explore:'Explorar oportunidades',howItWorks:'Cómo funciona',howTitle:'Cómo funciona TaskBridge',aboutTitle:'Acerca de TaskBridge',faqTitle:'Preguntas frecuentes',contactTitle:'¿Necesitas ayuda con una oportunidad?'},
+ ar:{navJobs:'الفرص',navHow:'كيف نعمل',navAbout:'من نحن',navFaq:'الأسئلة',explore:'اكتشف الفرص',howItWorks:'كيف نعمل',howTitle:'كيف تعمل TaskBridge',aboutTitle:'عن TaskBridge',faqTitle:'الأسئلة الشائعة',contactTitle:'هل تحتاج إلى مساعدة بخصوص فرصة؟'},
+ zh:{navJobs:'职位机会',navHow:'使用方式',navAbout:'关于我们',navFaq:'常见问题',explore:'浏览机会',howItWorks:'使用方式',howTitle:'TaskBridge 如何运作',aboutTitle:'关于 TaskBridge',faqTitle:'常见问题',contactTitle:'需要了解某个职位吗？'},
+ hi:{navJobs:'अवसर',navHow:'कैसे काम करता है',navAbout:'हमारे बारे में',navFaq:'सामान्य प्रश्न',explore:'अवसर देखें',howItWorks:'कैसे काम करता है',howTitle:'TaskBridge कैसे काम करता है',aboutTitle:'TaskBridge के बारे में',faqTitle:'अक्सर पूछे जाने वाले प्रश्न',contactTitle:'किसी अवसर के बारे में मदद चाहिए?'},
+ pt:{navJobs:'Oportunidades',navHow:'Como funciona',navAbout:'Sobre',navFaq:'Perguntas',explore:'Explorar oportunidades',howItWorks:'Como funciona',howTitle:'Como funciona o TaskBridge',aboutTitle:'Sobre o TaskBridge',faqTitle:'Perguntas frequentes',contactTitle:'Precisa de ajuda com uma oportunidade?'},
+ bn:{navJobs:'সুযোগ',navHow:'যেভাবে কাজ করে',navAbout:'আমাদের সম্পর্কে',navFaq:'প্রশ্নোত্তর',explore:'সুযোগ দেখুন',howItWorks:'যেভাবে কাজ করে',howTitle:'TaskBridge কীভাবে কাজ করে',aboutTitle:'TaskBridge সম্পর্কে',faqTitle:'সাধারণ প্রশ্ন',contactTitle:'কোনো সুযোগ সম্পর্কে সাহায্য দরকার?'},
+ ru:{navJobs:'Вакансии',navHow:'Как это работает',navAbout:'О проекте',navFaq:'Вопросы',explore:'Смотреть вакансии',howItWorks:'Как это работает',howTitle:'Как работает TaskBridge',aboutTitle:'О TaskBridge',faqTitle:'Частые вопросы',contactTitle:'Нужна помощь с вакансией?'},
+ ur:{navJobs:'مواقع',navHow:'طریقۂ کار',navAbout:'تعارف',navFaq:'سوالات',explore:'مواقع دیکھیں',howItWorks:'طریقۂ کار',howTitle:'TaskBridge کیسے کام کرتا ہے',aboutTitle:'TaskBridge کے بارے میں',faqTitle:'عام سوالات',contactTitle:'کسی موقع کے بارے میں مدد چاہیے؟'}
+};
+Object.keys(navWords).forEach(k=>Object.assign(words[k],navWords[k]));
+Object.keys(extraWords).forEach(k=>Object.assign(words[k],extraWords[k]));
+function setLanguage(lang){const dict=words[lang]||words.en;document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur')?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.textContent=dict[key]});document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const key=el.dataset.i18nPlaceholder;if(dict[key])el.placeholder=dict[key]});filter()}
+document.getElementById('language').addEventListener('change',e=>setLanguage(e.target.value));
+function payValue(card){const p=card.querySelector('.pay')?.textContent||'';const nums=[...p.matchAll(/[\d,]+/g)].map(m=>Number(m[0].replace(/,/g,'')));return nums.length?Math.max(...nums):0}
+function filter(){const q=input.value.trim().toLowerCase(),cat=categoryFilter.value,pay=payFilter.value,onlySaved=favoritesOnly.getAttribute('aria-pressed')==='true';let n=0;cards.forEach(c=>{const matchesText=(c.dataset.search+' '+c.textContent).toLowerCase().includes(q);const matchesCat=cat==='all'||c.querySelector('.category')?.textContent.trim().toLowerCase()===cat;const payText=c.querySelector('.pay')?.textContent||'';const matchesPay=pay==='all'||(pay==='hourly'?/hour/i.test(payText):/year/i.test(payText));const matchesSaved=!onlySaved||savedJobs.has(jobId(c));const show=matchesText&&matchesCat&&matchesPay&&matchesSaved;c.hidden=!show;if(show)n++});const lang=document.getElementById('language').value;const labels={ar:'فرصة',ur:'مواقع',zh:'个机会',hi:'अवसर',bn:'টি সুযোগ',ru:'возможностей',es:'oportunidades',pt:'oportunidades',fr:'offres',en:'opportunities'};count.textContent=n+' '+(labels[lang]||labels.en);empty.style.display=n?'none':'block'}
+function sortCards(){const mode=sortJobs.value;const ordered=[...cards];if(mode==='pay-high')ordered.sort((a,b)=>payValue(b)-payValue(a));else if(mode==='pay-low')ordered.sort((a,b)=>payValue(a)-payValue(b));else if(mode==='az')ordered.sort((a,b)=>a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent));else ordered.sort((a,b)=>originalOrder.indexOf(a)-originalOrder.indexOf(b));ordered.forEach(c=>grid.appendChild(c));filter()}
+input.addEventListener('input',filter);categoryFilter.addEventListener('change',filter);payFilter.addEventListener('change',filter);sortJobs.addEventListener('change',sortCards);
+const favoritesOnly=document.getElementById('favoritesOnly');
+function jobId(card){return card.querySelector('.apply').href.split('?')[0]}
+let savedJobs=new Set(JSON.parse(localStorage.getItem('tb-saved-jobs')||'[]'));
+function refreshFavoriteButtons(){cards.forEach(card=>{const id=jobId(card),btn=card.querySelector('.favorite-job');const active=savedJobs.has(id);btn.textContent=active?'★':'☆';btn.setAttribute('aria-pressed',String(active));btn.setAttribute('aria-label',active?'Remove saved job':'Save job')})}
+cards.forEach(card=>{const btn=document.createElement('button');btn.type='button';btn.className='favorite-job';btn.title='Save this job';card.querySelector('.job-actions').prepend(btn);btn.addEventListener('click',()=>{const id=jobId(card);if(savedJobs.has(id))savedJobs.delete(id);else savedJobs.add(id);localStorage.setItem('tb-saved-jobs',JSON.stringify([...savedJobs]));refreshFavoriteButtons();filter()})});
+favoritesOnly.addEventListener('click',()=>{const active=favoritesOnly.getAttribute('aria-pressed')==='true';favoritesOnly.setAttribute('aria-pressed',String(!active));favoritesOnly.textContent=!active?'★ Showing saved':'☆ Saved jobs';filter()});
+refreshFavoriteButtons();
+document.querySelectorAll('.share-job').forEach(btn=>btn.addEventListener('click',async()=>{const card=btn.closest('.job'),link=card.querySelector('.apply').href,title=card.querySelector('h3').textContent;const data={title:'TaskBridge: '+title,text:'Explore this opportunity on TaskBridge.',url:link};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(link);const old=btn.textContent;btn.textContent='Link copied ✓';setTimeout(()=>btn.textContent=old,1800)}else window.prompt('Copy this opportunity link:',link)}catch(e){if(e.name!=='AbortError')window.prompt('Copy this opportunity link:',link)}}));
+const themeToggle=document.getElementById('themeToggle');
+function setTheme(mode){document.body.classList.toggle('light',mode==='light');themeToggle.textContent=mode==='light'?'🌙 Dark':'☀️ Light';themeToggle.setAttribute('aria-label',mode==='light'?'Switch to dark mode':'Switch to light mode')}
+setTheme(localStorage.getItem('tb-theme')||'dark');themeToggle.addEventListener('click',()=>{const next=document.body.classList.contains('light')?'dark':'light';setTheme(next);localStorage.setItem('tb-theme',next)});
+const savedLang=localStorage.getItem('tb-lang');if(savedLang&&document.querySelector('#language option[value="'+savedLang+'"]')){document.getElementById('language').value=savedLang;setLanguage(savedLang)}
+document.getElementById('language').addEventListener('change',e=>localStorage.setItem('tb-lang',e.target.value));
+filter();
 </script></body></html>
